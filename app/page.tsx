@@ -1,11 +1,13 @@
+import Hero from "./components/Hero";
+import InfoBoxes from "./components/infoBoxes";
 
-export default function HomePage() {
+const propertiesPage = () => {
   return (
     <>
-      <h1 className="text-3xl font-bold underline">
-        Hello world!
-      </h1>
+      <Hero />
+      <InfoBoxes />
     </>
-
   );
 }
+
+export default propertiesPage;
