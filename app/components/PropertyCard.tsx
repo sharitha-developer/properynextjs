@@ -8,27 +8,32 @@ export default function PropertyCard({ propertyBody }: { propertyBody: Property 
     let rateblock: string = "";
 
     Object.entries(propertyBody.rates).forEach(([key, value]) => {
-        if (key === "monthly") {
-            rateblock = '$' + value.toLocaleString() + '/mo';
-            return;
-        } else if (key === "weekly") {
-            rateblock = '$' + value.toLocaleString() + '/wk';
-            return;
-        } else if (key === "nightly") {
-            rateblock = '$' + value.toLocaleString() + '/nt';
-            return;
-        } else {
-            rateblock = "";
+        if (value) {
+            if (key === "monthly") {
+                rateblock = '$' + value.toLocaleString() + '/mo';
+                return;
+            } else if (key === "weekly") {
+                rateblock = '$' + value.toLocaleString() + '/wk';
+                return;
+            } else if (key === "nightly") {
+                rateblock = '$' + value.toLocaleString() + '/nt';
+                return;
+            } else {
+                rateblock = "";
+            }
         }
     });
 
     return (
         <div className="rounded-xl shadow-md relative">
-            {/* <Image
-                src="./images/properties/a1.jpg"
+            {<Image
+                src={`${propertyBody.images[0]}`}
                 alt=""
+                width='0'
+                height='0'
+                sizes='100vw'
                 className="w-full h-auto rounded-t-xl"
-            /> */}
+            />}
             <div className="p-4">
                 <div className="text-left md:text-center lg:text-left mb-6">
                     <div className="text-gray-600">{propertyBody.type}</div>
@@ -42,41 +47,39 @@ export default function PropertyCard({ propertyBody }: { propertyBody: Property 
 
                 <div className="flex justify-center gap-4 text-gray-500 mb-4">
                     <p>
-                        <i className="fa-solid fa-bed"></i> 3
+                        <FaBed className="md:hidden lg:inline" /> {propertyBody.beds}
                         <span className="md:hidden lg:inline">Beds</span>
                     </p>
                     <p>
-                        <i className="fa-solid fa-bath"></i> 2
+                        <FaBath className="md:hidden lg:inline" /> {propertyBody.baths}
                         <span className="md:hidden lg:inline">Baths</span>
                     </p>
                     <p>
-                        <i className="fa-solid fa-ruler-combined"></i>
-                        1,500 <span className="md:hidden lg:inline">sqft</span>
+                        <FaRulerCombined className="md:hidden lg:inline" />
+                        {propertyBody.square_feet} <span className="md:hidden lg:inline">sqft</span>
                     </p>
                 </div>
 
                 <div
                     className="flex justify-center gap-4 text-green-900 text-sm mb-4"
                 >
-                    <p><i className="fa-solid fa-money-bill"></i> Weekly</p>
-                    <p><i className="fa-solid fa-money-bill"></i> Monthly</p>
+                    <p><FaMoneyBill className="md:hidden lg:inline" /> Weekly</p>
+                    <p><FaMoneyBill className="md:hidden lg:inline" /> Monthly</p>
                 </div>
 
                 <div className="border border-gray-100 mb-5"></div>
 
                 <div className="flex flex-col lg:flex-row justify-between mb-4">
                     <div className="flex align-middle gap-2 mb-4 lg:mb-0">
-                        <i
-                            className="fa-solid fa-location-dot text-lg text-orange-700"
-                        ></i>
-                        <span className="text-orange-700"> Boston MA </span>
+                        <FaMapMarker className="text-orange-700 mt-1" />
+                        <span className="text-orange-700"> {propertyBody.location.city} {propertyBody.location.state}</span>
                     </div>
-                    <a
-                        href="property.html"
+                    <Link
+                        href={`/property/${propertyBody._id}`}
                         className="h-[36px] bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-center text-sm"
                     >
                         Details
-                    </a>
+                    </Link>
                 </div>
             </div>
         </div>

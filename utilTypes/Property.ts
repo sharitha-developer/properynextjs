@@ -1,6 +1,8 @@
+import { Types } from "mongoose";
+
 export interface Property {
   _id: string;
-  owner: string;
+  owner: Types.ObjectId;
   name: string;
   type: string;
   description: string;
@@ -17,6 +19,7 @@ export interface Property {
   rates: {
     weekly: number;
     monthly: number;
+    nightly: number;
   };
   seller_info: {
     name: string;

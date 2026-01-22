@@ -1,7 +1,11 @@
-import properties from '@/properties.json';
-import { Property } from '@/utilTypes/Property';
+
 import PropertyCard from '../components/PropertyCard';
-const propertiesPage = () => {
+import connectDB from '@/config/database';
+import Property from '@/models/Property';
+
+const propertiesPage = async () => {
+    await connectDB();
+    const properties = await Property.find({}).lean();
     return (
         // < !--All Listings-- >
         <section className="px-4 py-6">
@@ -10,7 +14,7 @@ const propertiesPage = () => {
                 <div className="grid grid-cols-3 gap-6">
 
                     {
-                        (properties as Property[]).map((property) => {
+                        properties.map((property) => {
                             return (
                                 <PropertyCard propertyBody={property} key={property._id} />
                             )
